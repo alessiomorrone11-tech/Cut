@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
+<!-- © 2026 Alessio Morrone. Tutti i diritti riservati. Vietata la copia, la modifica e la ridistribuzione senza autorizzazione. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cut — Editor video</title>
@@ -529,7 +530,7 @@ kbd{font-family:var(--mono);font-size:12px;background:var(--panel2);border:1px s
   <div class="wrap">
     <div class="home-top"><div class="top-btns"><button class="btn" id="howBtn"><svg class="ico" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span style="font-family:var(--head);letter-spacing:.12em;font-weight:600;font-size:19px">COME FUNZIONA</span></button><button class="btn sm" id="keysBtn"><svg class="ico" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6.5 10h.01M10 10h.01M13.5 10h.01M17 10h.01M7 14h10"/></svg>Scorciatoie</button></div></div>
     <h1 class="logo">CUT<i>●</i></h1>
-    <div class="byline">Created by <b>Alessio Morrone</b></div>
+    <div class="byline notranslate" translate="no">Created by <b role="button" tabindex="0" id="cpAuthor" style="cursor:pointer">Alessio Morrone</b></div>
     <div class="seg" id="tabs">
       <button class="on" data-t="proj">MONTAGGIO</button>
     </div>
@@ -3710,5 +3711,48 @@ if(saved0)startInit();   /* era già collegato: ripristino la sessione e la sinc
 })();
 </script>
 
+<div style="text-align:center;font:12px sans-serif;opacity:.6;padding:6px">© 2026 Alessio Morrone. Tutti i diritti riservati.</div>
+<style>
+.cpmod{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72)}
+.cpmod[hidden]{display:none}
+.cpmod .cpbox{max-width:520px;width:100%;max-height:100%;overflow:auto;background:var(--panel,#1b1d23);color:var(--ink,#eee);border:1px solid var(--line,#2f323b);border-radius:14px;padding:24px;line-height:1.55;font-size:15px}
+.cpmod h2{margin:0 0 14px}.cpmod h3{margin:16px 0 6px}.cpmod p{margin:0 0 8px}.cpmod a{color:var(--acc,#6b78ff)}
+.cpmod .cpok{margin-top:18px;width:100%;justify-content:center}
+</style>
+<div id="cpNotice" class="cpmod" role="dialog" aria-modal="true" aria-labelledby="cpTitle" hidden>
+  <div class="cpbox notranslate" translate="no">
+    <h2 id="cpTitle">Norme sul copyright</h2>
+    <h3>Cut</h3>
+    <p>App di editing video finalizzata al lavoro in tutte le fasi di montaggio di un prodotto audiovisivo.</p>
+    <h3>Utilizzo</h3>
+    <p>L'app è disponibile online al seguente link:<br><a href="https://alessiomorrone11-tech.github.io/Cut/" target="_blank" rel="noopener noreferrer">https://alessiomorrone11-tech.github.io/Cut/</a></p>
+    <h3>Copyright e licenza</h3>
+    <p>© 2026 Alessio Morrone. Tutti i diritti riservati.</p>
+    <p>Questo software è proprietario. Il codice non può essere copiato, modificato, distribuito, venduto o riutilizzato senza autorizzazione scritta dell'autore. Per richieste di utilizzo o collaborazione: <a href="mailto:cuteditingapp.info@gmail.com">cuteditingapp.info@gmail.com</a>.</p>
+    <button type="button" class="btn cpok" id="cpOk">Ho capito</button>
+  </div>
+</div>
+<div id="cpReadme" class="cpmod" role="dialog" aria-modal="true" aria-labelledby="cpRTitle" hidden>
+  <div class="cpbox notranslate" translate="no">
+    <h2 id="cpRTitle">Cut</h2>
+    <p>App di editing video finalizzata al lavoro in tutte le fasi di montaggio di un prodotto audiovisivo.</p>
+    <h3>Utilizzo</h3>
+    <p>L'app è disponibile online al seguente link:<br><a href="https://alessiomorrone11-tech.github.io/Cut/" target="_blank" rel="noopener noreferrer">https://alessiomorrone11-tech.github.io/Cut/</a></p>
+    <h3>Copyright e licenza</h3>
+    <p>© 2026 Alessio Morrone. Tutti i diritti riservati.</p>
+    <p>Questo software è proprietario. Il codice non può essere copiato, modificato, distribuito, venduto o riutilizzato senza autorizzazione scritta dell'autore. Per richieste di utilizzo o collaborazione: <a href="mailto:cuteditingapp.info@gmail.com">cuteditingapp.info@gmail.com</a>.</p>
+    <button type="button" class="btn cpok" id="cpClose">Chiudi</button>
+  </div>
+</div>
+<script>
+(function(){
+var n=document.getElementById('cpNotice'),b=document.getElementById('cpOk'),K='cut_copyright_ok';
+if(n&&b){var seen=false;try{seen=localStorage.getItem(K)==='1'}catch(e){}
+if(!seen){n.hidden=false;b.focus();b.addEventListener('click',function(){n.hidden=true;try{localStorage.setItem(K,'1')}catch(e){}})}}
+var r=document.getElementById('cpReadme'),a=document.getElementById('cpAuthor'),c=document.getElementById('cpClose');
+function open(){r.hidden=false;c.focus()}function close(){r.hidden=true}
+if(r&&a&&c){a.addEventListener('click',open);a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});c.addEventListener('click',close);r.addEventListener('click',function(e){if(e.target===r)close()});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!r.hidden)close()})}
+})();
+</script>
 </body>
 </html>
